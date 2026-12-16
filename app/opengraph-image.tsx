@@ -14,7 +14,7 @@ const dots: Array<{ top: number; left: number; size: number; color: string }> = 
   { top: 560, left: 620, size: 22, color: "#ff6f59" },
 ];
 
-export default async function OpengraphImage() {
+export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div
@@ -48,7 +48,12 @@ export default async function OpengraphImage() {
           />
         ))}
 
-        <div style={{ display: "flex", fontSize: 120 }}>🎉</div>
+        <svg width="110" height="110" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 14h22v15H5z" fill="#fff" stroke="#26324a" strokeWidth="2" />
+          <path d="M3 10h26v6H3z" fill="#ffe2a0" stroke="#26324a" strokeWidth="2" />
+          <path d="M14 10h4v19h-4z" fill="#ff6f59" stroke="#26324a" strokeWidth="1.5" />
+          <path d="M16 10C7 11 7 3 12 4c3 .5 4 4 4 6Zm0 0c9 1 9-7 4-6-3 .5-4 4-4 6Z" fill="#2fbfb0" stroke="#26324a" strokeWidth="1.6" strokeLinejoin="round" />
+        </svg>
         <div
           style={{
             display: "flex",
@@ -62,7 +67,7 @@ export default async function OpengraphImage() {
           {`Happy Birthday, ${content.partnerName}`}
         </div>
         <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: "#d8402b" }}>
-          A little digital gift, made just for you 💛
+          A little digital gift, made just for you
         </div>
       </div>
     ),

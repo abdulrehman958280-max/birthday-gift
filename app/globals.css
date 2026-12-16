@@ -1644,6 +1644,170 @@ a {
   color: var(--color-pink-text);
 }
 
+/* Small adapters for accessible wrappers and deferred media added after the
+   original playful layout. Keep them transparent so the old composition stays intact. */
+.pin-screen__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 440px);
+}
+
+.pin-screen__key:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.gallery__shared,
+.lightbox__shared {
+  display: block;
+  width: 100%;
+}
+
+.gallery__shared {
+  height: 100%;
+}
+
+.frame__empty-icon {
+  width: 44px;
+  height: 44px;
+  opacity: 0.82;
+}
+
+.frame__video-placeholder {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--frame-accent, var(--color-coral)) 14%, var(--color-cream));
+}
+
+.days-counter--recap {
+  align-items: center;
+  border-color: var(--color-turquoise);
+}
+
+.days-counter--recap > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.days-counter__recap-label {
+  flex-basis: 100%;
+  color: var(--color-turquoise-text);
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.days-counter__recap-copy {
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+
+/* The original compact music dock stays unchanged until the visitor opens
+   the track title; the keyboard-accessible seek slider then appears above it. */
+.music-player__label-button {
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  font: inherit;
+  padding: 0 10px 0 0;
+  text-align: left;
+}
+
+.music-player__label-button:hover:not(:disabled) {
+  color: var(--color-ink);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.music-player__label-button:disabled {
+  cursor: not-allowed;
+}
+
+.music-player__seek-panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 14px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-sticker);
+}
+
+.music-player__seek-panel[hidden] {
+  display: none;
+}
+
+.music-player__range {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-coral);
+  cursor: pointer;
+}
+
+.music-player__range:disabled {
+  cursor: not-allowed;
+}
+
+.music-player__range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-coral) var(--range-progress, 0%),
+    color-mix(in srgb, var(--color-ink) 20%, var(--color-paper)) var(--range-progress, 0%)
+  );
+}
+
+.music-player__range::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  appearance: none;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-sun);
+}
+
+.music-player__range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 20%, var(--color-paper));
+}
+
+.music-player__range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-coral);
+}
+
+.music-player__range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-sun);
+}
+
+.music-player__times {
+  min-width: 72px;
+  color: var(--color-ink-soft);
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
